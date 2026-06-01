@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sich Consulting — Combat Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Exo+2:wght@300;400;500;600&family=VT323&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#020b06;--bg2:#030e08;--surface:#051a0a;
+  --border:#0d3018;--accent:#00ff41;--accent2:#ffd600;
+  --red:#ff4444;--dim:#1a4a25;--text:#7aff8a;--text2:#4aaa5a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;overflow-x:hidden;cursor:crosshair}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,.006) 2px,rgba(0,255,65,.006) 4px);pointer-events:none;z-index:9998}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.7) 100%);pointer-events:none;z-index:9997}
+
+/* LANG BAR */
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:1000;height:28px;background:rgba(0,0,0,.92);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:flex-end;padding:0 48px;gap:0}
+.lang-btn{font-family:'VT323',monospace;font-size:14px;color:var(--dim);background:transparent;border:none;border-right:1px solid var(--border);cursor:pointer;padding:0 12px;height:28px;letter-spacing:1px;text-transform:uppercase;transition:all .15s}
+.lang-btn:last-child{border-right:none}
+.lang-btn:hover,.lang-btn.active{color:var(--accent);text-shadow:0 0 8px rgba(0,255,65,.5);background:rgba(0,255,65,.05)}
+
+/* NAV */
+nav{position:fixed;top:28px;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:56px;background:rgba(2,11,6,.95);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.logo{font-family:'Orbitron',monospace;font-size:18px;font-weight:900;letter-spacing:4px;color:var(--accent);text-decoration:none;text-shadow:0 0 20px rgba(0,255,65,.5)}
+.logo span{color:var(--accent2)}
+.logo sub{font-size:9px;font-family:'VT323',monospace;color:var(--text2);letter-spacing:2px;vertical-align:middle;margin-left:4px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-family:'VT323',monospace;font-size:15px;letter-spacing:2px;color:var(--text2);text-decoration:none;text-transform:uppercase;transition:all .15s}
+.nav-links a:hover{color:var(--accent);text-shadow:0 0 10px rgba(0,255,65,.5)}
+.nav-cta{border:1px solid var(--accent)!important;color:var(--accent)!important;padding:4px 14px!important;transition:all .2s!important}
+.nav-cta:hover{background:var(--accent)!important;color:var(--bg)!important;box-shadow:0 0 20px rgba(0,255,65,.4)!important;text-shadow:none!important}
+
+/* HERO — exact v3 terminal style */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 48px 160px;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,65,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,.025) 1px,transparent 1px);background-size:40px 40px}
+
+/* RADAR — exact v3 CSS radar */
+.radar-wrap{position:absolute;right:3%;top:50%;transform:translateY(-50%);width:500px;height:500px}
+.r-bg{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(0,255,65,.06) 0%,transparent 65%)}
+.r-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,255,65,.1)}
+.r-ring:nth-child(2){inset:0}
+.r-ring:nth-child(3){inset:12.5%}
+.r-ring:nth-child(4){inset:25%;border-color:rgba(0,255,65,.15)}
+.r-ring:nth-child(5){inset:37.5%;border-color:rgba(0,255,65,.2)}
+.r-ring:nth-child(6){inset:50%;border-color:rgba(0,255,65,.25)}
+.r-ring:nth-child(7){inset:62.5%;border-color:rgba(0,255,65,.35)}
+.r-cross{position:absolute;inset:0}
+.r-cross::before,.r-cross::after{content:'';position:absolute;background:rgba(0,255,65,.08)}
+.r-cross::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%)}
+.r-cross::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%)}
+.r-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,255,65,.5) 35deg,rgba(0,255,65,.1) 60deg,transparent 61deg);animation:rsweep 2.5s linear infinite;filter:blur(1px)}
+@keyframes rsweep{to{transform:rotate(360deg)}}
+.r-scanline{position:absolute;top:50%;left:50%;width:50%;height:1px;background:linear-gradient(90deg,rgba(0,255,65,.9),transparent);transform-origin:left center;animation:rsweep 2.5s linear infinite;box-shadow:0 0 8px rgba(0,255,65,.4)}
+.tgt{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%)}
+.tgt::before{content:'';position:absolute;inset:0;border:1.5px solid var(--accent);border-radius:50%;animation:tpulse 2s ease-in-out infinite;box-shadow:0 0 6px rgba(0,255,65,.4)}
+.tgt::after{content:'';position:absolute;top:50%;left:50%;width:4px;height:4px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--accent)}
+.tgt-l{position:absolute;font-family:'VT323',monospace;font-size:12px;color:var(--accent);white-space:nowrap;top:-16px;left:14px;text-shadow:0 0 8px rgba(0,255,65,.5)}
+.tgt.t1{top:22%;left:68%}.tgt.t2{top:58%;left:76%}.tgt.t3{top:72%;left:35%}.tgt.t4{top:30%;left:24%}.tgt.t5{top:48%;left:52%}
+@keyframes tpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.4)}}
+.r-hud{position:absolute;font-family:'VT323',monospace;font-size:13px;color:rgba(0,255,65,.4);letter-spacing:1px}
+.r-hud.tl{top:10px;left:10px}.r-hud.tr{top:10px;right:10px;text-align:right}
+.r-hud.bl{bottom:10px;left:10px}.r-hud.br{bottom:10px;right:10px;text-align:right}
+
+.hero-content{position:relative;z-index:2;max-width:620px}
+.hero-system{font-family:'VT323',monospace;font-size:14px;letter-spacing:3px;color:var(--text2);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px;animation:fadeUp .6s ease forwards .1s;opacity:0}
+.hero-system::before{content:'> ';color:var(--accent)}
+.blink{animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,214,0,.3);background:rgba(255,214,0,.05);padding:6px 14px;font-family:'VT323',monospace;font-size:14px;color:var(--accent2);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;animation:fadeUp .6s ease forwards .2s;opacity:0;text-shadow:0 0 10px rgba(255,214,0,.3)}
+h1{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.9;letter-spacing:2px;color:var(--accent);text-shadow:0 0 40px rgba(0,255,65,.3);margin-bottom:28px;animation:fadeUp .6s ease forwards .3s;opacity:0}
+h1 .dim-line{display:block;-webkit-text-stroke:1px rgba(0,255,65,.3);color:transparent;text-shadow:none}
+h1 .small-line{display:block;font-size:.45em;letter-spacing:8px;color:var(--text2);-webkit-text-stroke:0;text-shadow:none;font-weight:600;margin-top:8px}
+.hero-tagline{font-family:'VT323',monospace;font-size:15px;letter-spacing:2px;color:var(--accent2);margin-bottom:14px;animation:fadeUp .6s ease forwards .38s;opacity:0;line-height:1.5}
+.hero-desc{font-size:16px;font-weight:400;line-height:1.8;color:var(--text2);max-width:500px;margin-bottom:44px;animation:fadeUp .6s ease forwards .45s;opacity:0;border-left:2px solid var(--border);padding-left:16px}
+.hero-desc strong{color:var(--accent)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .6s ease forwards .6s;opacity:0}
+.btn-green{background:var(--accent);color:var(--bg);border:none;padding:14px 36px;font-family:'Orbitron',monospace;font-weight:700;font-size:14px;letter-spacing:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:box-shadow .2s;text-transform:uppercase;box-shadow:0 0 20px rgba(0,255,65,.3)}
+.btn-green:hover{box-shadow:0 0 40px rgba(0,255,65,.6)}
+.btn-outline{background:transparent;color:var(--accent);border:1px solid var(--border);padding:14px 36px;font-family:'Orbitron',monospace;font-weight:600;font-size:14px;letter-spacing:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;text-transform:uppercase}
+.btn-outline:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(0,255,65,.2)}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);animation:fadeUp .6s ease forwards .75s;opacity:0}
+.stat{padding:20px 28px;background:var(--bg);border-top:1px solid var(--accent)}
+.stat-n{font-family:'Orbitron',monospace;font-weight:700;font-size:38px;color:var(--accent);line-height:1;text-shadow:0 0 20px rgba(0,255,65,.4);letter-spacing:1px}
+.stat-n b{color:var(--accent);font-weight:700}
+.stat-l{font-family:'VT323',monospace;font-size:13px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+/* SECTIONS */
+section{padding:90px 48px;position:relative}
+.sec-tag{font-family:'VT323',monospace;font-size:14px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-tag::before{content:'// ';color:var(--text2)}
+h2{font-family:'Orbitron',monospace;font-weight:800;font-size:clamp(28px,3.5vw,50px);letter-spacing:2px;color:var(--accent);line-height:1;margin-bottom:48px;text-shadow:0 0 30px rgba(0,255,65,.2)}
+h2 em{font-style:normal;-webkit-text-stroke:1px rgba(0,255,65,.4);color:transparent;text-shadow:none}
+
+/* DRONES — 5 blocks uniform green style */
+.drones{background:var(--bg2)}
+.drones-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border)}
+.drone-card{background:var(--surface);padding:30px 26px;transition:background .3s;position:relative;overflow:hidden}
+.drone-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .4s;transform-origin:left;box-shadow:0 0 8px var(--accent)}
+.drone-card:hover::before{transform:scaleX(1)}
+.drone-card:hover{background:#071a0d}
+.dsv{width:76px;height:56px;margin-bottom:18px;display:block}
+/* All SVG icons same green color */
+.dsv line,.dsv rect,.dsv circle,.dsv path,.dsv polygon{stroke:#00ff41!important;fill:rgba(0,255,65,.07)!important}
+.dsv circle[fill="#00ff41"],.dsv polygon[fill="rgba(0,255,65,.2)"]{fill:rgba(0,255,65,.2)!important}
+.dn{font-family:'Orbitron',monospace;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--accent);margin-bottom:4px;text-shadow:0 0 10px rgba(0,255,65,.3)}
+.dt{font-family:'VT323',monospace;font-size:13px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.dd{font-size:13px;line-height:1.65;color:var(--dim);margin-bottom:14px}
+.drone-card:hover .dd{color:var(--text2)}
+.dspecs{border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.dsr{display:flex;justify-content:space-between;font-family:'VT323',monospace;font-size:12px;color:var(--dim);padding-bottom:3px;border-bottom:1px solid rgba(0,255,65,.04)}
+.dsr span:last-child{color:var(--text2)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border)}
+.srv{background:var(--surface);padding:34px 28px;position:relative;overflow:hidden;transition:background .3s}
+.srv:hover{background:#071a0d}
+.srv::after{content:'';position:absolute;left:0;top:0;width:2px;height:0;background:var(--accent);transition:height .4s;box-shadow:0 0 8px var(--accent)}
+.srv:hover::after{height:100%}
+.srv-ico{width:40px;height:40px;margin-bottom:16px;color:var(--accent)}
+.srv-num{position:absolute;top:14px;right:18px;font-family:'VT323',monospace;font-size:13px;color:var(--dim);letter-spacing:1px}
+.srv-t{font-family:'Orbitron',monospace;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--accent);margin-bottom:8px;text-shadow:0 0 8px rgba(0,255,65,.2)}
+.srv-d{font-size:13px;line-height:1.65;color:var(--dim);margin-bottom:14px}
+.srv:hover .srv-d{color:var(--text2)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-family:'VT323',monospace;font-size:12px;padding:2px 8px;border:1px solid var(--border);color:var(--dim);letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.srv:hover .tag{border-color:rgba(0,255,65,.3);color:var(--text2)}
+
+/* FOR WHOM — 5 blocks, SVG icons, uniform green */
+.forwhom{background:var(--bg)}
+.fw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--border)}
+.fw-card{background:var(--surface);padding:34px 30px;transition:background .3s;position:relative;overflow:hidden}
+.fw-card:hover{background:#071a0d}
+.fw-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .4s;transform-origin:left;box-shadow:0 0 6px var(--accent)}
+.fw-card:hover::before{transform:scaleX(1)}
+.fw-ico{width:44px;height:44px;margin-bottom:18px;color:var(--accent);display:block}
+.fw-title{font-family:'Orbitron',monospace;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--accent);margin-bottom:10px;text-shadow:0 0 8px rgba(0,255,65,.2)}
+.fw-desc{font-size:13px;line-height:1.7;color:var(--dim);margin-bottom:14px}
+.fw-card:hover .fw-desc{color:var(--text2)}
+.fw-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.fw-list li{font-family:'VT323',monospace;font-size:13px;color:var(--dim);letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.fw-list li::before{content:'▸';color:var(--accent);font-size:10px;flex-shrink:0}
+.fw-card:hover .fw-list li{color:var(--text2)}
+
+/* EXPERTS */
+.experts{background:var(--bg2)}
+.experts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.exp{background:var(--surface);border:1px solid var(--border);padding:26px;transition:all .3s;position:relative}
+.exp:hover{border-color:rgba(0,255,65,.3);box-shadow:0 0 30px rgba(0,255,65,.08)}
+.exp.ceo{border-color:rgba(255,214,0,.25)}
+.exp.ceo:hover{border-color:rgba(255,214,0,.45);box-shadow:0 0 30px rgba(255,214,0,.08)}
+.exp-av{width:64px;height:64px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-weight:700;font-size:13px;color:var(--accent);margin-bottom:14px;position:relative;background:rgba(0,255,65,.04);text-shadow:0 0 10px rgba(0,255,65,.3);letter-spacing:0}
+.exp.ceo .exp-av{border-color:rgba(255,214,0,.35);color:var(--accent2);text-shadow:0 0 10px rgba(255,214,0,.4)}
+.exp-dot{position:absolute;bottom:-3px;right:-3px;width:11px;height:11px;background:#00ff41;border:2px solid var(--surface);border-radius:50%;box-shadow:0 0 8px #00ff41}
+.exp-name{font-family:'Orbitron',monospace;font-weight:700;font-size:15px;letter-spacing:1px;color:var(--accent);margin-bottom:2px;text-shadow:0 0 8px rgba(0,255,65,.2)}
+.exp.ceo .exp-name{color:var(--accent2);text-shadow:0 0 8px rgba(255,214,0,.3)}
+.exp-callsign{font-family:'VT323',monospace;font-size:14px;color:var(--accent2);letter-spacing:3px;text-transform:uppercase;margin-bottom:2px}
+.exp-ceo-badge{display:inline-block;background:rgba(255,214,0,.08);border:1px solid rgba(255,214,0,.25);font-family:'VT323',monospace;font-size:11px;color:var(--accent2);letter-spacing:2px;padding:2px 8px;text-transform:uppercase;margin-bottom:8px}
+.exp-role{font-family:'VT323',monospace;font-size:13px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.exp-bio{font-size:13px;line-height:1.7;color:var(--dim);margin-bottom:12px}
+.exp:hover .exp-bio{color:var(--text2)}
+.exp-specs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
+.esp{font-family:'VT323',monospace;font-size:12px;padding:2px 7px;background:rgba(0,255,65,.04);border:1px solid var(--border);color:var(--text2);letter-spacing:1px}
+.exp-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border)}
+.exp-rate{font-family:'Orbitron',monospace;font-weight:700;font-size:18px;color:var(--accent2);letter-spacing:1px;text-shadow:0 0 10px rgba(255,214,0,.3)}
+.exp-rate small{font-family:'VT323',monospace;font-size:12px;color:var(--text2)}
+.exp-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:6px 16px;font-family:'VT323',monospace;font-size:14px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all .2s;text-decoration:none;text-shadow:0 0 8px rgba(0,255,65,.3)}
+.exp-btn:hover{background:var(--accent);color:var(--bg);box-shadow:0 0 20px rgba(0,255,65,.4);text-shadow:none}
+
+/* HOW */
+.how{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative}
+.steps::after{content:'';position:absolute;top:36px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,255,65,.3),transparent)}
+.step{padding:26px 16px;text-align:center}
+.step-n{width:72px;height:72px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Orbitron',monospace;font-weight:700;font-size:22px;color:var(--text2);background:var(--bg);position:relative;z-index:1;transition:all .3s}
+.step:hover .step-n{border-color:var(--accent);color:var(--accent);box-shadow:0 0 24px rgba(0,255,65,.3);text-shadow:0 0 10px rgba(0,255,65,.5)}
+.step-t{font-family:'Orbitron',monospace;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text);text-transform:uppercase;margin-bottom:8px}
+.step-d{font-size:12px;line-height:1.65;color:var(--dim)}
+
+/* CONTACT */
+.contact{background:var(--bg2)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.c-info h3{font-family:'VT323',monospace;font-size:15px;letter-spacing:3px;color:var(--text2);margin-bottom:22px;text-transform:uppercase}
+.c-items{display:flex;flex-direction:column;gap:10px}
+.c-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-left:2px solid var(--accent);transition:background .2s}
+.c-item:hover{background:#071a0d}
+.c-ico{flex-shrink:0;color:var(--accent);margin-top:2px}
+.c-label{font-family:'VT323',monospace;font-size:12px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.c-val{font-size:13px;font-weight:500;color:var(--text)}
+.c-form{display:flex;flex-direction:column;gap:12px}
+.f-group{display:flex;flex-direction:column;gap:5px}
+.f-label{font-family:'VT323',monospace;font-size:12px;letter-spacing:2px;color:var(--text2);text-transform:uppercase}
+.f-input,.f-select,.f-textarea{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:11px 14px;font-family:'Exo 2',sans-serif;font-size:14px;outline:none;transition:border-color .2s;width:100%;appearance:none}
+.f-input:focus,.f-select:focus,.f-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 1px rgba(0,255,65,.1)}
+.f-textarea{min-height:100px;resize:vertical}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{background:var(--accent);color:var(--bg);border:none;padding:14px;font-family:'Orbitron',monospace;font-weight:700;font-size:15px;letter-spacing:2px;cursor:pointer;transition:box-shadow .2s;width:100%;margin-top:4px;text-transform:uppercase;box-shadow:0 0 20px rgba(0,255,65,.2)}
+.f-submit:hover{box-shadow:0 0 40px rgba(0,255,65,.5)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.f-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:18px;letter-spacing:4px;color:var(--accent);text-decoration:none;text-shadow:0 0 20px rgba(0,255,65,.3)}.f-logo span{color:var(--accent2)}
+.f-tagline{font-family:'VT323',monospace;font-size:13px;color:var(--text2);letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+.f-links{display:flex;gap:24px;flex-wrap:wrap}
+.f-links a{font-family:'VT323',monospace;font-size:14px;color:var(--dim);text-decoration:none;letter-spacing:1px;transition:color .2s;text-transform:uppercase}
+.f-links a:hover{color:var(--accent);text-shadow:0 0 8px rgba(0,255,65,.4)}
+.f-copy{font-family:'VT323',monospace;font-size:12px;color:var(--dim);letter-spacing:1px}
+
+/* RTL */
+html[dir="rtl"] .c-item{border-left:none;border-right:2px solid var(--accent)}
+html[dir="rtl"] .srv::after{left:auto;right:0}
+html[dir="rtl"] nav{flex-direction:row-reverse}
+html[dir="rtl"] .hero-system::before{content:' <'}
+
+@media(max-width:900px){
+  .lang-bar{padding:0 16px}
+  nav{padding:0 16px}.nav-links{display:none}
+  section{padding:60px 20px}
+  .hero{padding:100px 20px 200px}
+  .radar-wrap{width:200px;height:200px;opacity:.15;right:-30px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}.steps::after{display:none}
+  .contact-wrap{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;padding:24px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" data-lang="ar" onclick="setLang('ar')">AR</button>
+</div>
+
+<nav>
+  <a href="#" class="logo">SICH<span>.</span>CONSULTING<sub>COMBAT ADVISORY</sub></a>
+  <ul class="nav-links">
+    <li><a href="#drones" data-i18n="nav_drones">Drones</a></li>
+    <li><a href="#services" data-i18n="nav_services">Services</a></li>
+    <li><a href="#forwhom" data-i18n="nav_forwhom">For Whom</a></li>
+    <li><a href="#experts" data-i18n="nav_experts">Experts</a></li>
+    <li><a href="#contact" class="nav-cta" data-i18n="nav_book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — v3 terminal structure -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+
+  <div class="radar-wrap">
+    <div class="r-bg"></div>
+    <div class="r-ring"></div><div class="r-ring"></div><div class="r-ring"></div>
+    <div class="r-ring"></div><div class="r-ring"></div><div class="r-ring"></div><div class="r-ring"></div>
+    <div class="r-cross"></div>
+    <div class="r-sweep"></div>
+    <div class="r-scanline"></div>
+    <div class="tgt t1"><div class="tgt-l">Moscow</div></div>
+    <div class="tgt t2"><div class="tgt-l">Yunakivka</div></div>
+    <div class="tgt t3"><div class="tgt-l">Sudzha</div></div>
+    <div class="tgt t4"><div class="tgt-l">Robotyne</div></div>
+    <div class="tgt t5"><div class="tgt-l">Avdiivka</div></div>
+    <div class="r-hud tl">AZ: 045°<br>MODE: SCAN</div>
+    <div class="r-hud tr">RNG: 850KM<br>TRACK: ON</div>
+    <div class="r-hud bl">5 TGT LOCKED</div>
+    <div class="r-hud br">SYS: ONLINE</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero_badge">⚡ UAV · FPV · EW — COMBAT CERTIFIED</div>
+    <h1>SICH<span class="dim-line">CONSULTING</span><span class="small-line">COMBAT PROVEN · GLOBALLY SHARED</span></h1>
+    <p class="hero-desc" data-i18n="hero_desc">Connect with <strong>Ukrainian frontline warriors</strong>. We answer all your questions — from UAV assembly and ammunition selection to command center deployment. Real combat experience, available worldwide through <strong>Sich Consulting</strong>.</p>
+    <div class="hero-btns">
+      <a href="#experts" class="btn-green" data-i18n="btn_expert">Find Expert</a>
+      <a href="#how" class="btn-outline" data-i18n="btn_how">How It Works</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">12<b>+</b></div><div class="stat-l" data-i18n="stat1">Active Veterans</div></div>
+    <div class="stat"><div class="stat-n">4<b>yrs</b></div><div class="stat-l" data-i18n="stat2">War Experience</div></div>
+    <div class="stat"><div class="stat-n">800<b>+</b></div><div class="stat-l" data-i18n="stat3">Combat Sorties</div></div>
+    <div class="stat"><div class="stat-n">48<b>h</b></div><div class="stat-l" data-i18n="stat4">Response Time</div></div>
+  </div>
+</section>
+
+<!-- DRONES — 5 BLOCKS, all green uniform -->
+<section class="drones" id="drones">
+  <div class="sec-tag" data-i18n="sec_drones">Platforms We Know</div>
+  <h2 data-i18n="h2_drones">DRONE <em>EXPERTISE</em></h2>
+  <div class="drones-grid">
+
+    <!-- 1. RECON -->
+    <div class="drone-card">
+      <svg class="dsv" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- quadcopter body -->
+        <rect x="30" y="24" width="20" height="12" rx="2" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <line x1="30" y1="26" x2="10" y2="14" stroke="#00ff41" stroke-width="1.2"/>
+        <line x1="50" y1="26" x2="70" y2="14" stroke="#00ff41" stroke-width="1.2"/>
+        <line x1="30" y1="34" x2="10" y2="46" stroke="#00ff41" stroke-width="1.2"/>
+        <line x1="50" y1="34" x2="70" y2="46" stroke="#00ff41" stroke-width="1.2"/>
+        <circle cx="10" cy="13" r="5" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="70" cy="13" r="5" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="10" cy="47" r="5" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="70" cy="47" r="5" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <!-- camera gimbal -->
+        <rect x="36" y="33" width="8" height="5" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.15)"/>
+        <!-- fixed-wing small -->
+        <path d="M54 52 L62 52 L58 47 Z" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.1)" opacity=".6"/>
+      </svg>
+      <div class="dn" data-i18n="d1_name">RECONNAISSANCE</div>
+      <div class="dt" data-i18n="d1_type">Short & Long Range · ISR</div>
+      <p class="dd" data-i18n="d1_desc">Quadcopters (Mavic, Autel, clones) for close ISR and artillery correction. Fixed-wing platforms for strategic deep reconnaissance, long endurance, minimal acoustic signature.</p>
+      <div class="dspecs">
+        <div class="dsr"><span data-i18n="spec_range">Range</span><span>3 km – 300+ km</span></div>
+        <div class="dsr"><span data-i18n="spec_use">Use</span><span data-i18n="d1_use">ISR / Correction</span></div>
+        <div class="dsr"><span data-i18n="spec_ew">EW</span><span data-i18n="d1_ew">Countermeasures known</span></div>
+      </div>
+    </div>
+
+    <!-- 2. STRIKE -->
+    <div class="drone-card">
+      <svg class="dsv" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- loitering munition body -->
+        <path d="M40 8 L50 28 L40 25 L30 28 Z" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <line x1="30" y1="28" x2="12" y2="36" stroke="#00ff41" stroke-width="1.2"/>
+        <line x1="50" y1="28" x2="68" y2="36" stroke="#00ff41" stroke-width="1.2"/>
+        <rect x="34" y="25" width="12" height="18" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.06)"/>
+        <line x1="34" y1="31" x2="46" y2="31" stroke="#00ff41" stroke-width=".5" opacity=".5"/>
+        <line x1="34" y1="37" x2="46" y2="37" stroke="#00ff41" stroke-width=".5" opacity=".5"/>
+        <!-- drop bomb small -->
+        <rect x="56" y="38" width="6" height="10" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.1)" opacity=".7"/>
+        <path d="M55 48 Q59 54 63 48" stroke="#00ff41" stroke-width=".7" fill="none" opacity=".6"/>
+      </svg>
+      <div class="dn" data-i18n="d2_name">STRIKE UAV</div>
+      <div class="dt" data-i18n="d2_type">Middle Strike · Drop Systems</div>
+      <p class="dd" data-i18n="d2_desc">Loitering munitions and medium-class strike platforms (15–80 km). Precision drop drones for grenade, mortar, and anti-armor delivery. Warhead integration, fuze selection, approach vectors.</p>
+      <div class="dspecs">
+        <div class="dsr"><span data-i18n="spec_range">Range</span><span>15–150 km</span></div>
+        <div class="dsr"><span>Payload</span><span>1–20 kg</span></div>
+        <div class="dsr"><span>Mode</span><span data-i18n="d2_mode">Strike / Drop</span></div>
+      </div>
+    </div>
+
+    <!-- 3. FPV -->
+    <div class="drone-card">
+      <svg class="dsv" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="32" y="26" width="16" height="8" rx="1" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <line x1="32" y1="27" x2="14" y2="16" stroke="#00ff41" stroke-width="1.5"/>
+        <line x1="48" y1="27" x2="66" y2="16" stroke="#00ff41" stroke-width="1.5"/>
+        <line x1="32" y1="33" x2="14" y2="44" stroke="#00ff41" stroke-width="1.5"/>
+        <line x1="48" y1="33" x2="66" y2="44" stroke="#00ff41" stroke-width="1.5"/>
+        <circle cx="14" cy="15" r="6" stroke="#00ff41" stroke-width="1.2" fill="rgba(0,255,65,.07)"/>
+        <circle cx="66" cy="15" r="6" stroke="#00ff41" stroke-width="1.2" fill="rgba(0,255,65,.07)"/>
+        <circle cx="14" cy="45" r="6" stroke="#00ff41" stroke-width="1.2" fill="rgba(0,255,65,.07)"/>
+        <circle cx="66" cy="45" r="6" stroke="#00ff41" stroke-width="1.2" fill="rgba(0,255,65,.07)"/>
+        <!-- warhead tip -->
+        <polygon points="40,20 37,28 43,28" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.15)"/>
+        <rect x="34" y="28" width="12" height="4" stroke="#00ff41" stroke-width=".5" fill="rgba(0,255,65,.1)"/>
+      </svg>
+      <div class="dn" data-i18n="d3_name">FPV DRONES</div>
+      <div class="dt" data-i18n="d3_type">EW-resistant · Optic-guided</div>
+      <p class="dd" data-i18n="d3_desc">800+ frontline sorties. EW-resistant builds and optic-guided variants for GPS-denied environments. Warhead integration, precision fuzing, long-range FPV, and pilot training programs.</p>
+      <div class="dspecs">
+        <div class="dsr"><span data-i18n="spec_range">Range</span><span>5–15 km</span></div>
+        <div class="dsr"><span>Speed</span><span>120–180 km/h</span></div>
+        <div class="dsr"><span>Payload</span><span>Anti-armor / Frag</span></div>
+      </div>
+    </div>
+
+    <!-- 4. INTERCEPTORS -->
+    <div class="drone-card">
+      <svg class="dsv" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- star / interceptor shape -->
+        <path d="M40 6 L45 22 L62 18 L50 30 L64 40 L46 34 L40 52 L34 34 L16 40 L30 30 L18 18 L35 22 Z"
+          stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="40" cy="30" r="7" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.12)"/>
+        <circle cx="40" cy="30" r="2.5" fill="rgba(0,255,65,.4)" stroke="#00ff41" stroke-width=".5"/>
+      </svg>
+      <div class="dn" data-i18n="d4_name">INTERCEPTOR DRONES</div>
+      <div class="dt" data-i18n="d4_type">Anti-UAV · Net / Ram / Kinetic</div>
+      <p class="dd" data-i18n="d4_desc">Dedicated anti-drone platforms: net-capture, ramming, and kinetic kill systems. Engagement geometry, intercept corridors, and integration with layered ground-based air defense.</p>
+      <div class="dspecs">
+        <div class="dsr"><span>Method</span><span>Net / Ram / Laser</span></div>
+        <div class="dsr"><span>Response</span><span>&lt;60 sec</span></div>
+        <div class="dsr"><span>Target</span><span>FPV / Mavic / Fixed</span></div>
+      </div>
+    </div>
+
+    <!-- 5. UGV / НРК -->
+    <div class="drone-card">
+      <svg class="dsv" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- UGV body -->
+        <rect x="16" y="26" width="48" height="18" rx="2" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <!-- tracks -->
+        <rect x="10" y="30" width="8" height="10" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.07)"/>
+        <rect x="62" y="30" width="8" height="10" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.07)"/>
+        <!-- wheels -->
+        <circle cx="20" cy="46" r="4" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="40" cy="46" r="4" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <circle cx="60" cy="46" r="4" stroke="#00ff41" stroke-width="1" fill="rgba(0,255,65,.07)"/>
+        <!-- turret -->
+        <rect x="28" y="16" width="14" height="12" rx="1" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.07)"/>
+        <!-- barrel -->
+        <line x1="42" y1="20" x2="58" y2="16" stroke="#00ff41" stroke-width="1.2"/>
+        <circle cx="59" cy="15" r="2" stroke="#00ff41" stroke-width=".8" fill="rgba(0,255,65,.15)"/>
+      </svg>
+      <div class="dn" data-i18n="d5_name">UGV / НРК</div>
+      <div class="dt" data-i18n="d5_type">Ground Robots · Unmanned</div>
+      <p class="dd" data-i18n="d5_desc">Unmanned ground vehicles for logistics, evacuation, and combat support. Remote weapon stations, mine clearing, forward supply delivery, and remote observation in denied terrain.</p>
+      <div class="dspecs">
+        <div class="dsr"><span>Payload</span><span>Up to 200 kg</span></div>
+        <div class="dsr"><span>Control</span><span>RF / Fiber / Auto</span></div>
+        <div class="dsr"><span data-i18n="spec_use">Use</span><span>Logistics / CAS</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-tag" data-i18n="sec_services">What We Offer</div>
+  <h2 data-i18n="h2_services">CONSULTATION <em>AREAS</em></h2>
+  <div class="services-grid">
+    <div class="srv"><span class="srv-num">01</span>
+      <svg class="srv-ico" viewBox="0 0 42 42" fill="none"><rect x="13" y="17" width="16" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><line x1="13" y1="19" x2="4" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="29" y1="19" x2="38" y2="11" stroke="currentColor" stroke-width="1.5"/><line x1="13" y1="24" x2="4" y2="32" stroke="currentColor" stroke-width="1.5"/><line x1="29" y1="24" x2="38" y2="32" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="10" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="38" cy="10" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="33" r="3" stroke="currentColor" stroke-width="1.2"/><circle cx="38" cy="33" r="3" stroke="currentColor" stroke-width="1.2"/><polygon points="21,11 19,17 23,17" stroke="currentColor" stroke-width="1" fill="rgba(0,255,65,.15)"/></svg>
+      <div class="srv-t" data-i18n="s1_title">UAV & FPV Warfare</div>
+      <p class="srv-d" data-i18n="s1_desc">Full-spectrum drone warfare consulting: assembly, tuning, EW countermeasures, swarm coordination, and precision target acquisition from active frontline experience.</p>
+      <div class="tags"><span class="tag">FPV</span><span class="tag">EW Defense</span><span class="tag">Swarm</span><span class="tag">ISR</span></div>
+    </div>
+    <div class="srv"><span class="srv-num">02</span>
+      <svg class="srv-ico" viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/><circle cx="21" cy="21" r="7" stroke="currentColor" stroke-width="1"/><circle cx="21" cy="21" r="2.5" fill="rgba(0,255,65,.2)" stroke="currentColor" stroke-width="1"/><line x1="21" y1="6" x2="21" y2="14" stroke="currentColor" stroke-width="1.2"/><line x1="21" y1="28" x2="21" y2="36" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="21" x2="14" y2="21" stroke="currentColor" stroke-width="1.2"/><line x1="28" y1="21" x2="36" y2="21" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="srv-t" data-i18n="s2_title">Electronic Warfare</div>
+      <p class="srv-d" data-i18n="s2_desc">EW threat recognition, GPS and comms jamming mitigation, signal intelligence fundamentals, and countermeasure protocols proven in active high-intensity operations.</p>
+      <div class="tags"><span class="tag">SIGINT</span><span class="tag">GPS Jamming</span><span class="tag">Countermeasures</span></div>
+    </div>
+    <div class="srv"><span class="srv-num">03</span>
+      <svg class="srv-ico" viewBox="0 0 42 42" fill="none"><rect x="7" y="10" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/><line x1="7" y1="16" x2="35" y2="16" stroke="currentColor" stroke-width="1"/><rect x="11" y="20" width="6" height="5" rx=".5" stroke="currentColor" stroke-width="1"/><rect x="21" y="20" width="8" height="3" rx=".5" stroke="currentColor" stroke-width="1"/><line x1="17" y1="30" x2="17" y2="36" stroke="currentColor" stroke-width="1.2"/><line x1="25" y1="30" x2="25" y2="36" stroke="currentColor" stroke-width="1.2"/><line x1="11" y1="36" x2="31" y2="36" stroke="currentColor" stroke-width="1.2"/></svg>
+      <div class="srv-t" data-i18n="s3_title">Equipment & Ammunition</div>
+      <p class="srv-d" data-i18n="s3_desc">Field-tested equipment assessments, ammunition selection for specific mission types, battlefield modifications, and real-world performance data from active weapon systems.</p>
+      <div class="tags"><span class="tag">Ammo Selection</span><span class="tag">Field Mods</span><span class="tag">Weapons Eval</span></div>
+    </div>
+    <div class="srv"><span class="srv-num">04</span>
+      <svg class="srv-ico" viewBox="0 0 42 42" fill="none"><rect x="7" y="27" width="28" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/><line x1="13" y1="27" x2="13" y2="21" stroke="currentColor" stroke-width="1.2"/><line x1="21" y1="27" x2="21" y2="17" stroke="currentColor" stroke-width="1.2"/><line x1="29" y1="27" x2="29" y2="21" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="17" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><rect x="17" y="11" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/><rect x="25" y="17" width="8" height="6" rx="1" stroke="currentColor" stroke-width="1"/></svg>
+      <div class="srv-t" data-i18n="s4_title">Command Center Setup</div>
+      <p class="srv-d" data-i18n="s4_desc">Full command center deployment: hardware selection, software stack, communication architecture, drone feed integration, and operator workflow under combat conditions.</p>
+      <div class="tags"><span class="tag">C2 Systems</span><span class="tag">Feed Integration</span><span class="tag">Comms</span></div>
+    </div>
+    <div class="srv"><span class="srv-num">05</span>
+      <svg class="srv-ico" viewBox="0 0 42 42" fill="none"><path d="M21 4 L26 15 L38 17 L29 26 L31 38 L21 32 L11 38 L13 26 L4 17 L16 15 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(0,255,65,.05)"/></svg>
+      <div class="srv-t" data-i18n="s5_title">Counter-UAV Advisory</div>
+      <p class="srv-d" data-i18n="s5_desc">Layered anti-drone defense design: detection, jamming, kinetic intercept, and soft-kill systems. Threat matrix analysis and C-UAS doctrine development from frontline experience.</p>
+      <div class="tags"><span class="tag">C-UAS</span><span class="tag">Detection</span><span class="tag">Jamming</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM — 4 merged blocks -->
+<section class="forwhom" id="forwhom">
+  <div class="sec-tag" data-i18n="sec_forwhom">Target Audience</div>
+  <h2 data-i18n="h2_forwhom">FOR <em>WHOM</em></h2>
+  <div class="fw-grid">
+
+    <div class="fw-card">
+      <svg class="fw-ico" viewBox="0 0 44 44" fill="none">
+        <path d="M10 26 Q10 12 22 10 Q34 12 34 26 L34 30 L10 30 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(0,255,65,.06)"/>
+        <line x1="7" y1="30" x2="37" y2="30" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="10" y1="34" x2="34" y2="34" stroke="currentColor" stroke-width="1"/>
+        <path d="M22 15 L23.2 18.6 L27 18.6 L24 20.8 L25.1 24.4 L22 22.2 L18.9 24.4 L20 20.8 L17 18.6 L20.8 18.6 Z" stroke="currentColor" stroke-width=".8" fill="rgba(0,255,65,.2)"/>
+      </svg>
+      <div class="fw-title" data-i18n="fw1_title">Armed Forces & Defense</div>
+      <p class="fw-desc" data-i18n="fw1_desc">Military units, special operations forces, ministries of defense, and intelligence agencies seeking to integrate real frontline drone warfare experience into training, doctrine, and procurement decisions.</p>
+      <ul class="fw-list">
+        <li data-i18n="fw1_l1">Military units of any country</li>
+        <li data-i18n="fw1_l2">Special operations forces</li>
+        <li data-i18n="fw1_l3">Ministries of defense</li>
+        <li data-i18n="fw1_l4">Intelligence agencies</li>
+      </ul>
+    </div>
+
+    <div class="fw-card">
+      <svg class="fw-ico" viewBox="0 0 44 44" fill="none">
+        <rect x="6" y="22" width="32" height="16" rx="1" stroke="currentColor" stroke-width="1.5" fill="rgba(0,255,65,.06)"/>
+        <rect x="10" y="28" width="5" height="10" rx=".5" stroke="currentColor" stroke-width="1"/>
+        <rect x="19" y="28" width="5" height="10" rx=".5" stroke="currentColor" stroke-width="1"/>
+        <rect x="28" y="28" width="5" height="10" rx=".5" stroke="currentColor" stroke-width="1"/>
+        <line x1="12" y1="22" x2="12" y2="14" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="22" y1="22" x2="22" y2="12" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="32" y1="22" x2="32" y2="14" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1" fill="rgba(0,255,65,.12)"/>
+        <circle cx="22" cy="10" r="3" stroke="currentColor" stroke-width="1" fill="rgba(0,255,65,.12)"/>
+        <circle cx="32" cy="12" r="3" stroke="currentColor" stroke-width="1" fill="rgba(0,255,65,.12)"/>
+      </svg>
+      <div class="fw-title" data-i18n="fw2_title">Defense Industry & R&D</div>
+      <p class="fw-desc" data-i18n="fw2_desc">UAV manufacturers, defense contractors, and R&D departments who need direct battlefield feedback to improve product performance and mission suitability. Startups building the next generation of defense technology.</p>
+      <ul class="fw-list">
+        <li data-i18n="fw2_l1">UAV manufacturers</li>
+        <li data-i18n="fw2_l2">Defense contractors</li>
+        <li data-i18n="fw2_l3">R&D departments</li>
+        <li data-i18n="fw2_l4">Defense startups</li>
+      </ul>
+    </div>
+
+    <div class="fw-card">
+      <svg class="fw-ico" viewBox="0 0 44 44" fill="none">
+        <polygon points="22,8 38,16 22,24 6,16" stroke="currentColor" stroke-width="1.5" fill="rgba(0,255,65,.06)"/>
+        <path d="M10 18 L10 28 Q22 34 34 28 L34 18" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <line x1="38" y1="16" x2="38" y2="26" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="38" cy="27" r="2" stroke="currentColor" stroke-width="1" fill="rgba(0,255,65,.2)"/>
+      </svg>
+      <div class="fw-title" data-i18n="fw3_title">Training & Education</div>
+      <p class="fw-desc" data-i18n="fw3_desc">Military academies, tactical training centers, drone pilot schools, and JTAC/FAC instructors seeking curriculum development and live instruction from veterans with verified combat experience in drone warfare.</p>
+      <ul class="fw-list">
+        <li data-i18n="fw3_l1">Military academies</li>
+        <li data-i18n="fw3_l2">Tactical training centers</li>
+        <li data-i18n="fw3_l3">Drone pilot schools</li>
+        <li data-i18n="fw3_l4">JTAC / FAC instructors</li>
+      </ul>
+    </div>
+
+    <div class="fw-card">
+      <svg class="fw-ico" viewBox="0 0 44 44" fill="none">
+        <path d="M22 4 L36 10 L36 24 Q36 34 22 40 Q8 34 8 24 L8 10 Z" stroke="currentColor" stroke-width="1.5" fill="rgba(0,255,65,.06)"/>
+        <ellipse cx="22" cy="22" rx="8" ry="10" stroke="currentColor" stroke-width=".8" fill="none"/>
+        <line x1="14" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width=".8"/>
+        <line x1="22" y1="12" x2="22" y2="32" stroke="currentColor" stroke-width=".8"/>
+      </svg>
+      <div class="fw-title" data-i18n="fw4_title">Security, Analysts & Allied Forces</div>
+      <p class="fw-desc" data-i18n="fw4_desc">Private military companies, corporate security teams, defense think tanks, military analysts, investigative journalists, and allied liaison officers seeking verified first-hand insights and drone threat assessments.</p>
+      <ul class="fw-list">
+        <li data-i18n="fw4_l1">Private military companies</li>
+        <li data-i18n="fw4_l2">Defense think tanks & analysts</li>
+        <li data-i18n="fw4_l3">Allied liaison officers</li>
+        <li data-i18n="fw4_l4">Investigative journalists</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERTS -->
+<section class="experts" id="experts">
+  <div class="sec-tag" data-i18n="sec_experts">Our Consultants</div>
+  <h2 data-i18n="h2_experts">MEET THE <em>WARRIORS</em></h2>
+  <div class="experts-grid">
+    <!-- CEO -->
+    <div class="exp ceo">
+      <div class="exp-av">SC<div class="exp-dot"></div></div>
+      <div class="exp-name">SERGII</div>
+      <div class="exp-callsign">// DRUKAR</div>
+      <div class="exp-ceo-badge">⭐ CEO · Sich Consulting</div>
+      <div class="exp-role" data-i18n="ceo_role">Active Serviceman · Founder</div>
+      <p class="exp-bio" data-i18n="ceo_bio">Active-duty Ukrainian serviceman and founder of Sich Consulting. Bridging frontline combat experience with global knowledge transfer — where warriors share what universities can't teach.</p>
+      <div class="exp-specs"><span class="esp" style="border-color:rgba(255,214,0,.3);color:var(--accent2)">UAV Ops</span><span class="esp" style="border-color:rgba(255,214,0,.3);color:var(--accent2)">Strategy</span><span class="esp" style="border-color:rgba(255,214,0,.3);color:var(--accent2)">Consulting</span></div>
+      <div class="exp-foot">
+        <div class="exp-rate" style="font-size:13px;color:var(--accent2)">🇺🇦 Sich Consulting</div>
+        <a href="#contact" class="exp-btn" style="border-color:var(--accent2);color:var(--accent2)" data-i18n="btn_contact">Contact</a>
+      </div>
+    </div>
+    <div class="exp"><div class="exp-av">VM<div class="exp-dot"></div></div><div class="exp-name">Vasyl M.</div><div class="exp-role" data-i18n="exp1_role">UAV Commander · 4 yrs</div><p class="exp-bio" data-i18n="exp1_bio">Led FPV drone unit on multiple directions. 800+ combat sorties. Long-range recon and precision strike coordination specialist.</p><div class="exp-specs"><span class="esp">FPV Strike</span><span class="esp">Recon</span><span class="esp">EW</span></div><div class="exp-foot"><div class="exp-rate">$120 <small>/ hr</small></div><a href="#contact" class="exp-btn" data-i18n="btn_book">Book</a></div></div>
+    <div class="exp"><div class="exp-av">AP<div class="exp-dot"></div></div><div class="exp-name">Andriy P.</div><div class="exp-role" data-i18n="exp2_role">EW Specialist · 3 yrs</div><p class="exp-bio" data-i18n="exp2_bio">EW officer. Expert in countering Russian jamming systems. Signal analysis, drone frequency protection, jamming-resistant communications.</p><div class="exp-specs"><span class="esp">SIGINT</span><span class="esp">Anti-Jam</span><span class="esp">Comms</span></div><div class="exp-foot"><div class="exp-rate">$130 <small>/ hr</small></div><a href="#contact" class="exp-btn" data-i18n="btn_book">Book</a></div></div>
+    <div class="exp"><div class="exp-av">DH<div class="exp-dot"></div></div><div class="exp-name">Dmytro H.</div><div class="exp-role" data-i18n="exp3_role">FPV Pilot · 2 yrs</div><p class="exp-bio" data-i18n="exp3_bio">300+ FPV strike missions. EW-resistant builds, warhead integration, long-range FPV, and pilot training program development.</p><div class="exp-specs"><span class="esp">FPV Pilot</span><span class="esp">Warhead</span><span class="esp">Training</span></div><div class="exp-foot"><div class="exp-rate">$110 <small>/ hr</small></div><a href="#contact" class="exp-btn" data-i18n="btn_book">Book</a></div></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="sec-tag" data-i18n="sec_process">Process</div>
+  <h2 data-i18n="h2_how">HOW IT <em>WORKS</em></h2>
+  <div class="steps">
+    <div class="step"><div class="step-n">01</div><div class="step-t" data-i18n="step1_t">Submit Request</div><p class="step-d" data-i18n="step1_d">Describe your needs — area, context, format.</p></div>
+    <div class="step"><div class="step-n">02</div><div class="step-t" data-i18n="step2_t">Expert Match</div><p class="step-d" data-i18n="step2_d">We match you with the right veteran consultant.</p></div>
+    <div class="step"><div class="step-n">03</div><div class="step-t" data-i18n="step3_t">Vetting & NDA</div><p class="step-d" data-i18n="step3_d">Secure ID verification + NDA by both parties.</p></div>
+    <div class="step"><div class="step-n">04</div><div class="step-t" data-i18n="step4_t">Consultation</div><p class="step-d" data-i18n="step4_d">Encrypted call. Real answers from real combat.</p></div>
+    <div class="step"><div class="step-n">05</div><div class="step-t" data-i18n="step5_t">Debrief Report</div><p class="step-d" data-i18n="step5_d">Structured takeaways and recommendations.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="sec-tag" data-i18n="sec_contact">Get In Touch</div>
+  <h2 data-i18n="h2_contact">REQUEST <em>CONSULTATION</em></h2>
+  <div class="contact-wrap">
+    <div class="c-info">
+      <h3>// DIRECT CHANNELS</h3>
+      <div class="c-items">
+        <div class="c-item"><svg class="c-ico" width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="2" y="5" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M2 8l9 5 9-5" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="c-label">Secure Email</div><div class="c-val">contact@sich.consulting</div></div></div>
+        <div class="c-item"><svg class="c-ico" width="20" height="20" viewBox="0 0 22 22" fill="none"><rect x="6" y="2" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="16" r="1.2" fill="currentColor"/></svg><div><div class="c-label">Signal / Encrypted</div><div class="c-val" data-i18n="c_signal">Available after verification</div></div></div>
+        <div class="c-item"><svg class="c-ico" width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M11 2c-3 3-5 5-5 9s2 6 5 9M11 2c3 3 5 5 5 9s-2 6-5 9" stroke="currentColor" stroke-width="1"/><line x1="2" y1="11" x2="20" y2="11" stroke="currentColor" stroke-width="1"/></svg><div><div class="c-label" data-i18n="c_lang_label">Languages</div><div class="c-val">EN · ES · AR · UA · PL · FR · DE</div></div></div>
+        <div class="c-item"><svg class="c-ico" width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="1.5"/><polyline points="11,6 11,11 15,13" stroke="currentColor" stroke-width="1.5"/></svg><div><div class="c-label">Response SLA</div><div class="c-val" data-i18n="c_sla">Within 48 hours</div></div></div>
+      </div>
+    </div>
+    <div class="c-form">
+      <div class="f-row">
+        <div class="f-group"><label class="f-label" data-i18n="f_name">Full Name</label><input class="f-input" type="text" data-i18n-ph="ph_name" placeholder="Your name"></div>
+        <div class="f-group"><label class="f-label" data-i18n="f_org">Organization</label><input class="f-input" type="text" data-i18n-ph="ph_org" placeholder="Company / Institution"></div>
+      </div>
+      <div class="f-group"><label class="f-label" data-i18n="f_email">Email</label><input class="f-input" type="email" placeholder="secure@youremail.com"></div>
+      <div class="f-group"><label class="f-label" data-i18n="f_area">Consultation Area</label>
+        <select class="f-select">
+          <option data-i18n="f_select">— Select expertise area —</option>
+          <option data-i18n="f_opt1">UAV / FPV Warfare</option>
+          <option data-i18n="f_opt2">Electronic Warfare</option>
+          <option data-i18n="f_opt3">Equipment & Ammunition</option>
+          <option data-i18n="f_opt4">Command Center Setup</option>
+          <option data-i18n="f_opt5">Counter-UAV</option>
+          <option data-i18n="f_opt6">Mission Planning</option>
+          <option data-i18n="f_opt7">Other</option>
+        </select>
+      </div>
+      <div class="f-group"><label class="f-label" data-i18n="f_desc">Describe Your Need</label><textarea class="f-textarea" data-i18n-ph="ph_desc" placeholder="What specific knowledge or experience are you looking for?"></textarea></div>
+      <button class="f-submit" data-i18n="f_submit">Submit Request →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><a href="#" class="f-logo">SICH<span>.</span>CONSULTING</a><div class="f-tagline" data-i18n="footer_tag">// Combat Advisory · Global Impact · 🇺🇦</div></div>
+  <div class="f-links"><a href="#" data-i18n="fl_about">About</a><a href="#" data-i18n="fl_privacy">Privacy</a><a href="#" data-i18n="fl_terms">Terms</a><a href="#" data-i18n="fl_join">Become a Consultant</a></div>
+  <div class="f-copy">© 2025 Sich Consulting. All rights reserved.</div>
+</footer>
+
+<script>
+const i18n = {
+  en: {
+    nav_drones:'Drones', nav_services:'Services', nav_forwhom:'For Whom', nav_experts:'Experts', nav_book:'Book Now',
+    hero_badge:'⚡ UAV · FPV · EW — COMBAT CERTIFIED',
+    hero_desc:'Connect with <strong>Ukrainian frontline warriors</strong>. We answer all your questions — from UAV assembly and ammunition selection to command center deployment. Real combat experience, available worldwide through <strong>Sich Consulting</strong>.',
+    btn_expert:'Find Expert', btn_how:'How It Works', btn_book:'Book', btn_contact:'Contact',
+    stat1:'Active Veterans', stat2:'War Experience', stat3:'Combat Sorties', stat4:'Response Time',
+    sec_drones:'Platforms We Know',
+    h2_drones:'DRONE <em>EXPERTISE</em>',
+    sec_services:'What We Offer',
+    h2_services:'CONSULTATION <em>AREAS</em>',
+    sec_forwhom:'Target Audience',
+    h2_forwhom:'FOR <em>WHOM</em>',
+    sec_experts:'Our Consultants',
+    h2_experts:'MEET THE <em>WARRIORS</em>',
+    sec_process:'Process',
+    h2_how:'HOW IT <em>WORKS</em>',
+    sec_contact:'Get In Touch',
+    h2_contact:'REQUEST <em>CONSULTATION</em>',
+    d1_name:'RECONNAISSANCE', d1_type:'Short & Long Range · ISR',
+    d1_desc:'Quadcopters (Mavic, Autel, clones) for close ISR and artillery correction. Fixed-wing platforms for strategic deep recon, long endurance, minimal acoustic signature.',
+    d1_use:'ISR / Correction', d1_ew:'Countermeasures known',
+    d2_name:'STRIKE UAV', d2_type:'Middle Strike · Drop Systems',
+    d2_desc:'Loitering munitions and medium-class strike platforms (15–80 km). Precision drop drones for grenade, mortar, and anti-armor delivery. Warhead integration and approach vectors.',
+    d2_mode:'Strike / Drop',
+    d3_name:'FPV DRONES', d3_type:'EW-resistant · Optic-guided',
+    d3_desc:'800+ frontline sorties. EW-resistant builds and optic-guided variants for GPS-denied environments. Warhead integration, precision fuzing, pilot training programs.',
+    d4_name:'INTERCEPTOR DRONES', d4_type:'Anti-UAV · Net / Ram / Kinetic',
+    d4_desc:'Dedicated anti-drone platforms: net-capture, ramming, kinetic kill. Engagement geometry, intercept corridors, integration with layered ground-based air defense.',
+    d5_name:'GROUND ROBOTS (UGV)', d5_type:'Unmanned Ground Vehicles',
+    d5_desc:'Unmanned ground vehicles for logistics, evacuation, and combat support. Remote weapon stations, mine clearing, forward supply delivery in denied terrain.',
+    spec_range:'Range', spec_use:'Use', spec_ew:'EW',
+    s1_title:'UAV & FPV Warfare', s1_desc:'Full-spectrum drone warfare consulting: assembly, tuning, EW countermeasures, swarm coordination, and precision target acquisition from active frontline experience.',
+    s2_title:'Electronic Warfare', s2_desc:'EW threat recognition, GPS and comms jamming mitigation, signal intelligence fundamentals, and countermeasure protocols proven in active high-intensity operations.',
+    s3_title:'Equipment & Ammunition', s3_desc:'Field-tested equipment assessments, ammunition selection for specific missions, battlefield modifications, and real-world weapon systems performance data.',
+    s4_title:'Command Center Setup', s4_desc:'Full command center deployment: hardware selection, software stack, communication architecture, drone feed integration, and operator workflow under combat conditions.',
+    s5_title:'Counter-UAV Advisory', s5_desc:'Layered anti-drone defense design: detection, jamming, kinetic intercept, soft-kill systems. Threat matrix analysis and C-UAS doctrine from frontline experience.',
+    fw1_title:'Armed Forces & Defense',
+    fw1_desc:'Military units, special operations forces, ministries of defense, and intelligence agencies seeking to integrate real frontline drone warfare experience into training, doctrine, and procurement decisions.',
+    fw1_l1:'Military units of any country', fw1_l2:'Special operations forces', fw1_l3:'Ministries of defense', fw1_l4:'Intelligence agencies',
+    fw2_title:'Defense Industry & R&D',
+    fw2_desc:'UAV manufacturers, defense contractors, and R&D departments who need direct battlefield feedback to improve product performance and mission suitability. Startups building next-generation defense technology.',
+    fw2_l1:'UAV manufacturers', fw2_l2:'Defense contractors', fw2_l3:'R&D departments', fw2_l4:'Defense startups',
+    fw3_title:'Training & Education',
+    fw3_desc:'Military academies, tactical training centers, drone pilot schools, and JTAC/FAC instructors seeking curriculum development and live instruction from veterans with verified combat experience.',
+    fw3_l1:'Military academies', fw3_l2:'Tactical training centers', fw3_l3:'Drone pilot schools', fw3_l4:'JTAC / FAC instructors',
+    fw4_title:'Security, Analysts & Allied Forces',
+    fw4_desc:'Private military companies, corporate security teams, defense think tanks, military analysts, investigative journalists, and allied officers seeking verified first-hand insights and drone threat assessments.',
+    fw4_l1:'Private military companies', fw4_l2:'Defense think tanks & analysts', fw4_l3:'Allied liaison officers', fw4_l4:'Investigative journalists',
+    ceo_role:'Active Serviceman · Founder',
+    ceo_bio:"Active-duty Ukrainian serviceman and founder of Sich Consulting. Bridging frontline combat experience with global knowledge transfer — where warriors share what universities can't teach.",
+    exp1_role:'UAV Commander · 4 yrs', exp1_bio:'Led FPV drone unit on multiple directions. 800+ combat sorties. Long-range recon and precision strike coordination specialist.',
+    exp2_role:'EW Specialist · 3 yrs', exp2_bio:'EW officer. Expert in countering Russian jamming. Signal analysis, drone frequency protection, jamming-resistant communications.',
+    exp3_role:'FPV Pilot · 2 yrs', exp3_bio:'300+ FPV strike missions. EW-resistant builds, warhead integration, pilot training programs.',
+    step1_t:'Submit Request', step1_d:'Describe your needs — area, context, format.',
+    step2_t:'Expert Match', step2_d:'We match you with the right veteran consultant.',
+    step3_t:'Vetting & NDA', step3_d:'Secure ID verification + NDA by both parties.',
+    step4_t:'Consultation', step4_d:'Encrypted call. Real answers from real combat.',
+    step5_t:'Debrief Report', step5_d:'Structured takeaways and recommendations.',
+    c_signal:'Available after verification', c_lang_label:'Languages', c_sla:'Within 48 hours',
+    f_name:'Full Name', f_org:'Organization', f_email:'Email', f_area:'Consultation Area',
+    f_select:'— Select expertise area —', f_desc:'Describe Your Need', f_submit:'Submit Request →',
+    ph_name:'Your name', ph_org:'Company / Institution', ph_desc:'What specific knowledge are you looking for?',
+    f_opt1:'UAV / FPV Warfare', f_opt2:'Electronic Warfare', f_opt3:'Equipment & Ammunition',
+    f_opt4:'Command Center Setup', f_opt5:'Counter-UAV', f_opt6:'Mission Planning', f_opt7:'Other',
+    footer_tag:'// Combat Advisory · Global Impact · 🇺🇦',
+    fl_about:'About', fl_privacy:'Privacy', fl_terms:'Terms', fl_join:'Become a Consultant',
+  },
+  es: {
+    nav_drones:'Drones', nav_services:'Servicios', nav_forwhom:'Para quién', nav_experts:'Expertos', nav_book:'Reservar',
+    hero_badge:'⚡ UAV · FPV · GE — CERTIFICADO EN COMBATE',
+    hero_desc:'Conéctate con <strong>guerreros ucranianos de primera línea</strong>. Respondemos todas tus preguntas — desde el ensamblaje de UAV y selección de munición hasta el despliegue de centros de comando. Experiencia real de combate, disponible en todo el mundo con <strong>Sich Consulting</strong>.',
+    btn_expert:'Buscar Experto', btn_how:'Cómo Funciona', btn_book:'Reservar', btn_contact:'Contactar',
+    stat1:'Veteranos Activos', stat2:'Experiencia de Guerra', stat3:'Salidas de Combate', stat4:'Tiempo de Respuesta',
+    sec_drones:'Plataformas que Conocemos',
+    h2_drones:'EXPERIENCIA EN <em>DRONES</em>',
+    sec_services:'Lo que Ofrecemos',
+    h2_services:'ÁREAS DE <em>CONSULTORÍA</em>',
+    sec_forwhom:'Público Objetivo',
+    h2_forwhom:'¿PARA <em>QUIÉN</em>?',
+    sec_experts:'Consultores',
+    h2_experts:'CONOCE A LOS <em>GUERREROS</em>',
+    sec_process:'Proceso',
+    h2_how:'CÓMO <em>FUNCIONA</em>',
+    sec_contact:'Contacto',
+    h2_contact:'SOLICITAR <em>CONSULTA</em>',
+    d1_name:'RECONOCIMIENTO', d1_type:'Corto y Largo Alcance · ISR',
+    d1_desc:'Cuadricópteros (Mavic, Autel) para ISR y corrección de artillería. Plataformas de ala fija para reconocimiento estratégico profundo, larga autonomía, firma acústica mínima.',
+    d1_use:'ISR / Corrección', d1_ew:'Contramedidas conocidas',
+    d2_name:'UAV DE ATAQUE', d2_type:'Ataque Medio · Sistemas de Lanzamiento',
+    d2_desc:'Municiones de merodeo y plataformas de ataque de clase media (15–80 km). Drones de lanzamiento de precisión para granadas, morteros y cargas anti-blindaje.',
+    d2_mode:'Ataque / Lanzamiento',
+    d3_name:'DRONES FPV', d3_type:'Resistentes a GE · Guiados Ópticos',
+    d3_desc:'800+ salidas de combate. Versiones resistentes a GE y guiadas ópticamente para entornos sin GPS. Integración de ojivas, fuzes de precisión, programas de entrenamiento.',
+    d4_name:'DRONES INTERCEPTORES', d4_type:'Anti-UAV · Red / Impacto / Cinético',
+    d4_desc:'Plataformas de intercepción dedicadas: captura con red, impacto, destrucción cinética. Geometría de interceptación e integración con defensa antiaérea terrestre.',
+    d5_name:'ROBOTS TERRESTRES (UGV)', d5_type:'Vehículos Terrestres No Tripulados',
+    d5_desc:'Vehículos terrestres no tripulados para logística, evacuación y apoyo de combate. Estaciones de armas remotas, desminado, suministro avanzado en terreno negado.',
+    spec_range:'Alcance', spec_use:'Uso', spec_ew:'GE',
+    s1_title:'Guerra UAV y FPV', s1_desc:'Consultoría integral de drones: ensamblaje, ajuste, contramedidas GE, coordinación de enjambres y adquisición de objetivos desde experiencia activa en el frente.',
+    s2_title:'Guerra Electrónica', s2_desc:'Reconocimiento de amenazas GE, mitigación de interferencias GPS, inteligencia de señales y protocolos de contramedidas probados en operaciones de alta intensidad.',
+    s3_title:'Equipo y Munición', s3_desc:'Evaluaciones de equipos probados en campo, selección de munición para misiones específicas, modificaciones de campo y datos de rendimiento de sistemas de armas.',
+    s4_title:'Centro de Mando', s4_desc:'Despliegue completo: hardware, software, arquitectura de comunicaciones, integración de video de drones y flujo de trabajo de operadores bajo condiciones de combate.',
+    s5_title:'Asesoría Anti-UAV', s5_desc:'Diseño de defensa anti-dron por capas: detección, interferencia, intercepción cinética. Análisis de matriz de amenazas y doctrina C-UAS desde experiencia en el frente.',
+    fw1_title:'Fuerzas Armadas y Defensa',
+    fw1_desc:'Unidades militares, fuerzas de operaciones especiales, ministerios de defensa y agencias de inteligencia que buscan integrar experiencia real en guerra de drones.',
+    fw1_l1:'Unidades militares de cualquier país', fw1_l2:'Fuerzas de operaciones especiales', fw1_l3:'Ministerios de defensa', fw1_l4:'Agencias de inteligencia',
+    fw2_title:'Industria de Defensa e I+D',
+    fw2_desc:'Fabricantes de UAV, contratistas de defensa y departamentos de I+D que necesitan retroalimentación directa del campo de batalla para mejorar el rendimiento del producto.',
+    fw2_l1:'Fabricantes de UAV', fw2_l2:'Contratistas de defensa', fw2_l3:'Departamentos de I+D', fw2_l4:'Startups de defensa',
+    fw3_title:'Formación y Educación',
+    fw3_desc:'Academias militares, centros de entrenamiento táctico, escuelas de pilotos de drones e instructores JTAC/FAC que buscan programas de estudio desarrollados por veteranos.',
+    fw3_l1:'Academias militares', fw3_l2:'Centros de entrenamiento táctico', fw3_l3:'Escuelas de pilotos de drones', fw3_l4:'Instructores JTAC / FAC',
+    fw4_title:'Seguridad, Analistas y Fuerzas Aliadas',
+    fw4_desc:'Compañías militares privadas, equipos de seguridad corporativa, think tanks de defensa, analistas militares, periodistas de investigación y oficiales aliados.',
+    fw4_l1:'Compañías militares privadas', fw4_l2:'Think tanks y analistas de defensa', fw4_l3:'Oficiales de enlace aliados', fw4_l4:'Periodistas de investigación',
+    ceo_role:'Militar Activo · Fundador',
+    ceo_bio:'Militar ucraniano en activo y fundador de Sich Consulting. Conectando la experiencia de combate en primera línea con la transferencia de conocimiento global — donde los guerreros comparten lo que las universidades no pueden enseñar.',
+    exp1_role:'Comandante UAV · 4 años', exp1_bio:'Lideró unidad de drones FPV en múltiples frentes. 800+ salidas de combate. Especialista en reconocimiento de largo alcance y coordinación de ataques de precisión.',
+    exp2_role:'Especialista GE · 3 años', exp2_bio:'Oficial de GE. Experto en contrarrestar el bloqueo ruso. Análisis de señales, protección de frecuencias de drones, comunicaciones resistentes a interferencias.',
+    exp3_role:'Piloto FPV · 2 años', exp3_bio:'300+ misiones de ataque FPV. Construcciones resistentes a GE, integración de ojivas, programas de entrenamiento de pilotos.',
+    step1_t:'Enviar Solicitud', step1_d:'Describe tus necesidades — área, contexto, formato.',
+    step2_t:'Selección de Experto', step2_d:'Emparejamos contigo al veterano adecuado.',
+    step3_t:'Verificación y NDA', step3_d:'Verificación de identidad segura + NDA de ambas partes.',
+    step4_t:'Consulta', step4_d:'Llamada cifrada. Respuestas reales del combate.',
+    step5_t:'Informe Final', step5_d:'Conclusiones estructuradas y recomendaciones.',
+    c_signal:'Disponible tras verificación', c_lang_label:'Idiomas', c_sla:'En 48 horas',
+    f_name:'Nombre Completo', f_org:'Organización', f_email:'Correo electrónico', f_area:'Área de Consulta',
+    f_select:'— Seleccionar área —', f_desc:'Describe tu necesidad', f_submit:'Enviar Solicitud →',
+    ph_name:'Tu nombre', ph_org:'Empresa / Institución', ph_desc:'¿Qué conocimiento específico buscas?',
+    f_opt1:'UAV / FPV', f_opt2:'Guerra Electrónica', f_opt3:'Equipo y Munición',
+    f_opt4:'Centro de Mando', f_opt5:'Anti-UAV', f_opt6:'Planificación de Misiones', f_opt7:'Otro',
+    footer_tag:'// Asesoría de Combate · Impacto Global · 🇺🇦',
+    fl_about:'Acerca de', fl_privacy:'Privacidad', fl_terms:'Términos', fl_join:'Ser Consultor',
+  },
+  ar: {
+    nav_drones:'الطائرات', nav_services:'الخدمات', nav_forwhom:'لمن', nav_experts:'الخبراء', nav_book:'احجز',
+    hero_badge:'⚡ UAV · FPV · EW — معتمد قتالياً',
+    hero_desc:'تواصل مع <strong>مقاتلين أوكرانيين على الخطوط الأمامية</strong>. نجيب على جميع أسئلتك — من تجميع الطائرات المسيّرة واختيار الذخيرة إلى نشر مراكز القيادة. خبرة قتالية حقيقية عبر <strong>Sich Consulting</strong>.',
+    btn_expert:'ابحث عن خبير', btn_how:'كيف يعمل', btn_book:'احجز', btn_contact:'تواصل',
+    stat1:'محاربون نشطون', stat2:'خبرة حربية', stat3:'طلعات قتالية', stat4:'وقت الاستجابة',
+    sec_drones:'المنصات التي نعرفها',
+    h2_drones:'خبرة <em>الطائرات</em>',
+    sec_services:'ما نقدمه',
+    h2_services:'مجالات <em>الاستشارة</em>',
+    sec_forwhom:'الجمهور المستهدف',
+    h2_forwhom:'<em>لمن</em> هذا؟',
+    sec_experts:'المستشارون',
+    h2_experts:'تعرّف على <em>المحاربين</em>',
+    sec_process:'العملية',
+    h2_how:'كيف <em>يعمل</em>',
+    sec_contact:'التواصل',
+    h2_contact:'طلب <em>استشارة</em>',
+    d1_name:'الاستطلاع', d1_type:'قصير وبعيد المدى · ISR',
+    d1_desc:'طائرات رباعية (Mavic, Autel) للاستطلاع وتصحيح المدفعية. منصات ذات أجنحة ثابتة للاستطلاع الاستراتيجي العميق، طويل الأمد، بأدنى بصمة صوتية.',
+    d1_use:'استطلاع / تصحيح', d1_ew:'إجراءات مضادة معروفة',
+    d2_name:'طائرات الهجوم', d2_type:'ضربات متوسطة · أنظمة الإسقاط',
+    d2_desc:'ذخائر متجولة ومنصات ضربات متوسطة المدى (15–80 كم). طائرات إسقاط دقيقة للقنابل والهاون والألغام المضادة للدبابات.',
+    d2_mode:'هجوم / إسقاط',
+    d3_name:'طائرات FPV', d3_type:'مقاومة للحرب الإلكترونية · توجيه بصري',
+    d3_desc:'أكثر من 800 طلعة قتالية. أنواع مقاومة للحرب الإلكترونية وموجهة بصرياً في بيئات بلا GPS. تكامل الرؤوس الحربية وبرامج تدريب الطيارين.',
+    d4_name:'طائرات الاعتراض', d4_type:'مضادة للطائرات · شبكة / اصطدام / حركية',
+    d4_desc:'منصات اعتراض مخصصة: التقاط بالشبكة، اصطدام مباشر، قتل حركي. هندسة الاشتباك وممرات الاعتراض والتكامل مع الدفاع الجوي الأرضي.',
+    d5_name:'روبوتات أرضية (UGV)', d5_type:'مركبات أرضية غير مأهولة',
+    d5_desc:'مركبات أرضية غير مأهولة للخدمات اللوجستية والإخلاء. محطات أسلحة عن بعد، إزالة الألغام، إمدادات متقدمة في التضاريس المعادية.',
+    spec_range:'المدى', spec_use:'الاستخدام', spec_ew:'الحرب الإلكترونية',
+    s1_title:'حرب UAV وFPV', s1_desc:'استشارات شاملة في حرب الطائرات: التجميع والضبط ومكافحة الحرب الإلكترونية وتنسيق السرب واكتساب الأهداف من خبرة ميدانية نشطة.',
+    s2_title:'الحرب الإلكترونية', s2_desc:'التعرف على تهديدات الحرب الإلكترونية، تخفيف تشويش GPS، استخبارات الإشارات، وبروتوكولات التدابير المضادة المثبتة في عمليات عالية الكثافة.',
+    s3_title:'المعدات والذخيرة', s3_desc:'تقييمات المعدات المختبرة ميدانياً، اختيار الذخيرة للمهام المحددة، تعديلات ميدانية، وبيانات أداء أنظمة الأسلحة.',
+    s4_title:'إعداد مركز القيادة', s4_desc:'نشر مركز قيادة كامل: الأجهزة والبرمجيات وبنية الاتصالات وتكامل بث الطائرات وسير عمل المشغلين في ظروف القتال.',
+    s5_title:'استشارة مكافحة الطائرات', s5_desc:'تصميم دفاع متعدد الطبقات ضد الطائرات: الكشف والتشويش والاعتراض الحركي. تحليل مصفوفة التهديدات وتطوير عقيدة C-UAS.',
+    fw1_title:'القوات المسلحة والدفاع',
+    fw1_desc:'الوحدات العسكرية وقوات العمليات الخاصة ووزارات الدفاع وأجهزة الاستخبارات الساعية لدمج خبرة حرب الطائرات الحقيقية في التدريب والعقيدة والمشتريات.',
+    fw1_l1:'وحدات عسكرية من أي دولة', fw1_l2:'قوات العمليات الخاصة', fw1_l3:'وزارات الدفاع', fw1_l4:'أجهزة الاستخبارات',
+    fw2_title:'الصناعة الدفاعية والبحث والتطوير',
+    fw2_desc:'مصنعو الطائرات المسيّرة والمقاولون الدفاعيون وأقسام البحث والتطوير التي تحتاج تغذية راجعة مباشرة من ميدان المعركة لتحسين أداء المنتج.',
+    fw2_l1:'مصنعو الطائرات المسيّرة', fw2_l2:'المقاولون الدفاعيون', fw2_l3:'أقسام البحث والتطوير', fw2_l4:'شركات الدفاع الناشئة',
+    fw3_title:'التدريب والتعليم',
+    fw3_desc:'الأكاديميات العسكرية ومراكز التدريب التكتيكي ومدارس طيارين وأجهزة JTAC/FAC الساعية لمناهج من قدامى المحاربين ذوي الخبرة القتالية الموثقة.',
+    fw3_l1:'الأكاديميات العسكرية', fw3_l2:'مراكز التدريب التكتيكي', fw3_l3:'مدارس طيارين', fw3_l4:'مدربو JTAC / FAC',
+    fw4_title:'الأمن والمحللون والقوات الحليفة',
+    fw4_desc:'الشركات العسكرية الخاصة وفرق الأمن المؤسسي ومراكز الفكر الدفاعي والمحللون العسكريون والصحفيون الاستقصائيون والضباط الحليفون.',
+    fw4_l1:'الشركات العسكرية الخاصة', fw4_l2:'مراكز الفكر الدفاعي والمحللون', fw4_l3:'ضباط الارتباط الحليفون', fw4_l4:'الصحفيون الاستقصائيون',
+    ceo_role:'عسكري نشط · مؤسس',
+    ceo_bio:'عسكري أوكراني نشط ومؤسس Sich Consulting. يجسر خبرة القتال في الخطوط الأمامية مع نقل المعرفة عالمياً — حيث يشارك المحاربون ما لا تستطيع الجامعات تعليمه.',
+    exp1_role:'قائد طائرات مسيّرة · 4 سنوات', exp1_bio:'قاد وحدة طائرات FPV على جبهات متعددة. أكثر من 800 طلعة قتالية. متخصص في الاستطلاع بعيد المدى وتنسيق الضربات الدقيقة.',
+    exp2_role:'متخصص حرب إلكترونية · 3 سنوات', exp2_bio:'ضابط حرب إلكترونية. خبير في مواجهة التشويش الروسي. تحليل الإشارات، حماية ترددات الطائرات، اتصالات مقاومة للتشويش.',
+    exp3_role:'طيار FPV · سنتان', exp3_bio:'أكثر من 300 مهمة هجومية FPV. أنواع مقاومة للحرب الإلكترونية، تكامل الرؤوس الحربية، برامج تدريب الطيارين.',
+    step1_t:'تقديم الطلب', step1_d:'صف احتياجاتك — المجال والسياق والصيغة.',
+    step2_t:'مطابقة الخبراء', step2_d:'نطابقك مع المستشار المناسب.',
+    step3_t:'التحقق وNDA', step3_d:'التحقق الآمن من الهوية + NDA من الطرفين.',
+    step4_t:'الاستشارة', step4_d:'مكالمة مشفرة. إجابات حقيقية من القتال.',
+    step5_t:'تقرير الإحاطة', step5_d:'استنتاجات منظمة وتوصيات.',
+    c_signal:'متاح بعد التحقق', c_lang_label:'اللغات', c_sla:'خلال 48 ساعة',
+    f_name:'الاسم الكامل', f_org:'المنظمة', f_email:'البريد الإلكتروني', f_area:'مجال الاستشارة',
+    f_select:'— اختر مجالاً —', f_desc:'صف احتياجك', f_submit:'← إرسال الطلب',
+    ph_name:'اسمك', ph_org:'الشركة / المؤسسة', ph_desc:'ما المعرفة المحددة التي تبحث عنها؟',
+    f_opt1:'UAV / FPV', f_opt2:'حرب إلكترونية', f_opt3:'معدات وذخيرة',
+    f_opt4:'مركز القيادة', f_opt5:'مكافحة الطائرات', f_opt6:'تخطيط المهام', f_opt7:'أخرى',
+    footer_tag:'// استشارات قتالية · تأثير عالمي · 🇺🇦',
+    fl_about:'من نحن', fl_privacy:'الخصوصية', fl_terms:'الشروط', fl_join:'كن مستشاراً',
+  }
+};
+
+function setLang(lang) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  const isAr = lang === 'ar';
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+  const dict = i18n[lang] || i18n.en;
+
+  // Translate all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key] === undefined) return;
+    if (el.tagName === 'OPTION') el.textContent = dict[key];
+    else el.innerHTML = dict[key];
+  });
+
+  // Translate placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (dict[key]) el.placeholder = dict[key];
+  });
+}
+</script>
+</body>
+</html>
